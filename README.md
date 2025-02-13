@@ -37,4 +37,4 @@ To locate your firmware files...
 Your keyboard is now ready to use.
 
 ## Current key layout
-![layout](img/zen-v2.svg)
+![layout](img/my_keymap.svg)
