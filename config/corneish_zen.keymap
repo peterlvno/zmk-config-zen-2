@@ -23,7 +23,6 @@
 / {
   macros {
     gui_and_space: gui_and_space {
-      label = "ZM_gui_and_space";
       compatible = "zmk,behavior-macro";
       #binding-cells = <0>;
       wait-ms = <1>;
@@ -33,7 +32,6 @@
     };
 
     k_lock: k_lock {
-      label = "ZM_k_lock";
       compatible = "zmk,behavior-macro";
       #binding-cells = <0>;
       wait-ms = <1>;
@@ -48,7 +46,6 @@
   behaviors {
     td0: tap_dance_0 {
       compatible = "zmk,behavior-tap-dance";
-      label = "TAP_DANCE_0";
       #binding-cells = <0>;
       tapping-term-ms = <200>;
       bindings = <&kp LGUI>, <&gui_and_space>;
@@ -74,7 +71,7 @@
     compatible = "zmk,keymap";
 
     default_layer {
-      label = "QWERTY";
+      display-name = "QWERTY";
 // --------------------------------------------------------------------------------------
 // |  Tab  |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U   |  I  |  O  |  P  |     \     |
 // | CTRL  |  A  |  S  |  D  |  F  |  G  |   |  H  |  J   |  K  |  L  |  ;  |     '     |
@@ -89,7 +86,7 @@
     };
 
     number_layer {
-      label = "NUMBER";
+      display-name = "NUMBER";
 // -----------------------------------------------------------------------------------
 // |  `  |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  |     -     |
 // |  ~  |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  |     _     |
@@ -104,7 +101,7 @@
     };
 
     symbol_layer {
-      label = "FUNCTION";
+      display-name = "FUNCTION";
 // --------------------------------------------------------------------
 // | F1 | F2 | F3 | F4 | F5 | F6 |   | F7 | F8 | F9 | F10 | F11 | F12 |
 // |    |    |    |    |    |    |   | <  |  ^ |  v |  >  |     |     |
@@ -119,7 +116,7 @@
     };
 
     adjust_layer {
-      label = "ADJUST";
+      display-name = "ADJUST";
 // -------------------------------------------------------------------------------------------
 // |  XXX  | XXX | XXX | XXX | XXX | XXX |   |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |
 // | BTCLR | BT1 | BT2 | BT3 | BT4 | BT5 |   |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |
