@@ -1,0 +1,59 @@
+name: Upgrade ZMK
+# Weekly: move the ZMK pin (west.yml + build.yml) to the latest ZMK main commit and open a PR.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: zmk-upgrade
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find latest ZMK main
+        id: zmk
+        run: |
+          new=$(git ls-remote https://github.com/zmkfirmware/zmk refs/heads/main | cut -f1)
+          old=$(sed -n 's/^ *revision: *\([0-9a-f]\{40\}\) *$/\1/p' config/west.yml)
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "old=$old" >> "$GITHUB_OUTPUT"
+          [ -n "$new" ] && [ -n "$old" ] || { echo "could not determine SHAs"; exit 1; }
+
+      - name: Update pin in both files
+        if: steps.zmk.outputs.new != steps.zmk.outputs.old
+        run: |
+          sed -i "s/${{ steps.zmk.outputs.old }}/${{ steps.zmk.outputs.new }}/" config/west.yml .github/workflows/build.yml
+          [ "$(grep -c ${{ steps.zmk.outputs.new }} config/west.yml)" = 1 ]
+          [ "$(grep -c ${{ steps.zmk.outputs.new }} .github/workflows/build.yml)" = 1 ]
+
+      - name: Push branch, open PR, start build
+        if: steps.zmk.outputs.new != steps.zmk.outputs.old
+        run: |
+          old=${{ steps.zmk.outputs.old }}; new=${{ steps.zmk.outputs.new }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -am "Upgrade ZMK to ${new:0:10}"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "Upgrade ZMK to ${new:0:10}" \
+              --body "Moves the ZMK pin in config/west.yml and .github/workflows/build.yml to the latest ZMK main.
+
+          Old: ${old}
+          New: ${new}
+          Changes: https://github.com/zmkfirmware/zmk/compare/${old}...${new}
+
+          A build was started by this workflow (PRs opened with GITHUB_TOKEN do not trigger CI by themselves). Check the Build run on this PR before merging."
+          fi
+          # Pushes/PRs made with GITHUB_TOKEN do not trigger CI, so start the build explicitly.
+          gh workflow run build.yml --ref "$BRANCH"

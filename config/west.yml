@@ -5,8 +5,9 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: v0.3
-      # revision: main # To use the latest (frequently breaking) changes. Must also edit the .github/workflows/build.yml to match
+      # Pinned to an exact ZMK main commit. Must equal the SHA in .github/workflows/build.yml.
+      # Bumped weekly by .github/workflows/upgrade-zmk.yml.
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
   self:
     path: config
