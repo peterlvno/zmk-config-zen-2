@@ -3,5 +3,5 @@ on: [push, pull_request, workflow_dispatch]
 
 jobs:
   build:
-    # The SHA must equal the zmk revision in config/west.yml. The weekly upgrade PR bumps both.
+    # The SHA must equal the zmk revision in config/west.yml. Change both together.
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@603bc3c75759ae59ead26d7e772f91157833a2e8
