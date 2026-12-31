@@ -25,7 +25,7 @@ If you have a V1 PCB, uncomment the corresponding lines in [`build.yaml`](build.
 3. Edit the keymap file(s) to suit your needs:
     - Change [the keymap file](/config/corneish_zen.keymap) to edit keycodes, add new layers etc.
     - Change [the conf file](/config/corneish_zen.conf) to edit configuration settings like changing the deep sleep timeout
-4. Commit and push your changes to your personal repo. Upon pushing it, GitHub Actions will start building a new version of your firmware with the updated keymap.
+4. Commit your changes and merge them to `main` in your personal repo. Once they are on `main`, GitHub Actions will start building a new version of your firmware with the updated keymap.
 
 > **Note**
 > 
@@ -37,7 +37,7 @@ To locate your firmware files...
 
 1. Log into GitHub and navigate to your personal config repository you just uploaded your keymap changes to.
 2. Click "Actions" in the main navigation, and in the left navigation click the "Build" link.
-3. Select the desired workflow run in the centre area of the page (based on date and time of the build you wish to use). You can also start a new build from this page by clicking the "Run workflow" button.
+3. Select the desired workflow run in the centre area of the page (based on date and time of the build you wish to use).
 4. After clicking the desired workflow run, you should be presented with a section at the bottom of the page called "Artifacts". This section contains the results of your build, in a file called "firmware.zip"
 5. Download the firmware zip archive and extract the two `.uf2` files. They are named according to which side they need to be flashed to.
 6. Flash the firmware to your keyboard by double-clicking the reset button to put the it in bootloader mode. A window should pop up showing the contents of the storage on the keyboard. Drag and drop the correct `.uf2` file into the window. When the upload is complete the window will close and the keyboard will exit bootloader mode.
