@@ -30,17 +30,6 @@
         <&macro_tap &kp SPACE>,
         <&macro_release &kp LGUI>;
     };
-
-    k_lock: k_lock {
-      compatible = "zmk,behavior-macro";
-      #binding-cells = <0>;
-      wait-ms = <1>;
-      bindings = <&macro_press &kp LGUI>,
-        <&macro_press &kp LCTRL>,
-        <&macro_tap &kp Q>,
-        <&macro_release &kp LCTRL>,
-        <&macro_release &kp LGUI>;
-      };
   };
 
   behaviors {
@@ -160,7 +149,7 @@ layers:
 
   ADJUST:
     - [null, null, null, null, null, null, null, null, null, null, null, null]
-    - ["BT CLR", "BT 1", "BT 2", "BT 3", "BT 4", "BT 5", null, null, null, null, null, null]
+    - ["BT CLR", "BT 1", "BT 2", "BT 3", "BT 4", "BT 5", null, null, null, null, null, "Studio"]
     - [null, null, null, null, null, null, "Vol-", "Vol+", null, null, "Bri-", "Bri+"]
     - ["Alt", "Gui", "Space", {type: held, h: "L_FUNCTION", t: "Enter"}, {type: held, h: "L_NUMBER", t: "Bspace"}, "Esc/`"]
 combos:
