@@ -25,7 +25,7 @@ If you have a V1 PCB, uncomment the corresponding lines in [`build.yaml`](build.
 3. Edit the keymap file(s) to suit your needs:
     - Change [the keymap file](/config/corneish_zen.keymap) to edit keycodes, add new layers etc.
     - Change [the conf file](/config/corneish_zen.conf) to edit configuration settings like changing the deep sleep timeout
-4. Commit and push your changes to your personal repo. Upon pushing it, GitHub Actions will start building a new version of your firmware with the updated keymap.
+4. Commit your changes and merge them to `main` in your personal repo. Once they are on `main`, GitHub Actions will start building a new version of your firmware with the updated keymap.
 
 > **Note**
 > 
